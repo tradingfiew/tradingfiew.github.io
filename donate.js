@@ -34,7 +34,12 @@
     $("copyDonateBtn").disabled=!ready;
     $("copyDonateBtn").textContent=ready?"Copy "+conf.label+" address":"Copy wallet address";
     document.querySelectorAll("[data-donate-network]").forEach(button=>{
-      const selected=button.dataset.donateNetwork===network;
+      const key=button.dataset.donateNetwork;
+      const available=Boolean(CONFIG[key]&&validAddress(key,CONFIG[key].address));
+      button.hidden=!available;
+      button.disabled=!available;
+      button.style.display=available?"":"none";
+      const selected=available&&key===network;
       button.classList.toggle("active",selected);
       button.setAttribute("aria-pressed",selected?"true":"false");
     });
@@ -146,7 +151,7 @@
     void loadSupporters();
     $("donateNetworks")?.addEventListener("click",e=>{
       const button=e.target.closest("[data-donate-network]");
-      if(button&&CONFIG[button.dataset.donateNetwork]){
+      if(button&&CONFIG[button.dataset.donateNetwork]&&validAddress(button.dataset.donateNetwork,CONFIG[button.dataset.donateNetwork].address)){
         network=button.dataset.donateNetwork;
         render();
       }

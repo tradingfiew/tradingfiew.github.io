@@ -1,0 +1,9 @@
+const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const {risk,pnl}=require("../calculators.js");
+const sample={direction:"long",balance:10000,risk:1,entry:100,stop:98,target:104,multiplier:1,conversion:1,cost:0,step:1};
+test("risk sizing example",()=>{const r=risk(sample);assert.equal(r.quantity,50);assert.equal(r.loss,100);assert.equal(r.gain,200);assert.equal(r.ratio,2);assert.ok(Math.abs(r.breakeven-100/3)<1e-10)});
+test("short, cost, conversion and quantity increment",()=>{const r=risk({...sample,direction:"short",stop:102,target:96,multiplier:2,conversion:0.5,cost:1,step:0.25});assert.ok(r.loss<=100);assert.equal(r.quantity,33.25);assert.equal(r.gain,99.75);assert.equal(r.ratio,1)});
+test("invalid directions, values and stops fail",()=>{for(const update of [{stop:101},{target:99},{risk:101},{conversion:0},{step:0},{direction:"invalid"},{entry:NaN}])assert.throws(()=>risk({...sample,...update}));});
+test("no affordable quantity and no profitable target",()=>{assert.equal(risk({...sample,step:100}).quantity,0);assert.equal(risk({...sample,cost:5}).breakeven,null)});
+test("P&L long and short including costs",()=>{const x={direction:"long",entry:100,exit:103,quantity:10,multiplier:1,conversion:1,cost:1};assert.equal(pnl(x).net,29);assert.equal(pnl({...x,direction:"short"}).net,-31)});
+test("new site pages are discoverable and ad inventory starts hidden",()=>{const read=n=>fs.readFileSync(path.join(__dirname,"..",n),"utf8");const home=read("index.html"),map=read("sitemap.xml");for(const p of ["calculators.html","terms.html"]){assert.ok(home.includes("./"+p));assert.ok(map.includes("/"+p));assert.ok(read(p).includes('rel="canonical"'));}const slots=[...home.matchAll(/<section[^>]+data-ad-placement="[^"]+"[^>]*>/g)];assert.equal(slots.length,2);for(const [s] of slots)assert.ok(/\bhidden\b/.test(s));assert.ok(read("adsense.js").includes("siteReady:false"));});

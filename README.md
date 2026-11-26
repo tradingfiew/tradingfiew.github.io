@@ -44,7 +44,7 @@ To activate **after the exact domain tradingfiew.github.io appears as Ready in A
 - Set `cmpReady: true` only when the relevant visitor consent setup is working.
 - Put the real ten-digit `data-ad-slot` values in `units.sidebar` and `units.banner`.
 
-Never use dummy IDs or trick visitors into clicking on ads. Ad placeholders are visible independently of approval and explicitly say they are reserved spaces. No ads are embedded inside the price chart or over its drawing tools.
+Never use dummy IDs or trick visitors into clicking on ads. Ad placements are hidden by default on all devices and only shown on desktop after valid configuration and loader success. The mobile restrictions remain in force. No ads are embedded inside the price chart or over its drawing tools.
 
 ## Donate with Crypto
 
@@ -101,3 +101,7 @@ Background watch while the **page is running** groups open alerts by market and 
 
 The ability to make users' markets continuously monitored with the app closed would require a separate persistent backend, secure storage of each user's alert rules and push subscriptions, and a privacy/consent design. The current static GitHub Pages deployment does not have these systems.
 
+
+
+## Site review readiness
+The terminal stays the primary tool. `/calculators.html` offers original client-side risk, position sizing, reward/risk and P&L calculations with worked examples; `/terms.html` describes service scope and support. Both are linked from the main page and sitemap. Use AdSense meta-tag or ads.txt verification. Keep web ads disabled until site Ready, certified consent setup where required, and data redistribution/hosting terms have been verified. Confirm actual published URLs and the precise AdSense rejection in the dashboard before requesting review.

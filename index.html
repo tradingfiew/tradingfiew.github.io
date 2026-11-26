@@ -48,11 +48,12 @@
   <script defer src="./drawing-geometry.js?v=20261118-fibonacci-four1"></script>
   <script defer src="./app.js?v=20261119-auto-pair-switch1"></script>
   <script defer src="./us-calendar.js?v=20261118-admob-native-calendar1"></script>
-  <script defer src="./adsense.js?v=20261117-mobile-vignette-policy1"></script>
-  <script defer src="./donate.js?v=20261117-3"></script>
+  <script defer src="./adsense.js?v=20261126-review1"></script>
+  <script defer src="./donate.js?v=20261126-review1"></script>
   <script defer src="./share.js?v=20261117-3"></script>
 </head>
 <body>
+  <noscript><div style="padding:16px;background:#18283c;color:#fff">Interactive charts require JavaScript. You can still read the <a style="color:#7ce6bc" href="./about.html">indicator methodology</a>, the <a style="color:#7ce6bc" href="./calculators.html">calculator formulas and worked examples</a>, and the <a style="color:#7ce6bc" href="./terms.html">service and risk information</a>.</div></noscript>
   <div class="app-shell">
     <header class="topbar">
       <a href="./" class="brand" aria-label="TradingFiew home">
@@ -64,6 +65,7 @@
         <a href="#analysisPanel">Smart Money</a>
         <button type="button" id="usCalendarNavBtn" class="nav-link us-calendar-trigger" aria-haspopup="dialog" aria-controls="usEconomicCalendar" aria-expanded="false">US News</button>
         <button id="guideBtn" class="nav-link" type="button">How it works</button>
+        <a href="./calculators.html" class="nav-link">Calculators</a>
       </nav>
       <div class="header-actions">
         <button type="button" id="alertsBtn" class="alerts-header" aria-haspopup="dialog" aria-controls="alertsModal" title="Create and manage price/SMC alerts"><svg class="alert-icon-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="alerts-header-name">Alerts</span><span id="alertsCount" class="alerts-count" aria-label="Active alerts">0</span></button>
@@ -324,9 +326,9 @@
           <h3>TECHNICAL CONTEXT</h3>
           <div class="tech-rows"><div><span>RSI (14)</span><b id="techRsi">—</b></div><div><span>EMA 20 / EMA 50</span><b id="techEma">—</b></div><div><span>ATR (14)</span><b id="techAtr">—</b></div><div><span>Last liquidity sweep</span><b id="techSweep">—</b></div></div>
         </div>
-        <section class="ad-placement ad-placement-sidebar" data-ad-placement="sidebar" aria-label="Advertisement space">
+        <section class="ad-placement ad-placement-sidebar" data-ad-placement="sidebar" aria-label="Advertisement space" hidden aria-hidden="true">
           <span class="ad-label">ADVERTISEMENT</span>
-          <div class="ad-reserved"><span class="ad-symbol">▤</span><strong>Ad space</strong><small>Reserved for Google AdSense</small><small class="ad-pending">Pending site approval</small></div>
+
         </section>
         <div class="analysis-note"><span>ⓘ</span><p><strong>Educational analysis only.</strong> SMC zones and structure labels are heuristic, may disagree with other indicators, and do not predict future prices. No trading or wallet access.</p></div>
       </aside>
@@ -360,9 +362,9 @@
       </div>
       <p class="us-calendar-attribution">Calendar powered by <a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noopener nofollow noreferrer">TradingView</a>. Release times and numbers may be delayed or revised.</p>
     </dialog>
-    <section class="ad-placement ad-placement-banner" data-ad-placement="banner" aria-label="Advertisement space">
+    <section class="ad-placement ad-placement-banner" data-ad-placement="banner" aria-label="Advertisement space" hidden aria-hidden="true">
       <span class="ad-label">ADVERTISEMENT</span>
-      <div class="ad-reserved"><span class="ad-symbol">▤</span><strong>Advertising space</strong><small>Google AdSense placement · Awaiting approval</small></div>
+
     </section>
     <section class="supporters-public" aria-labelledby="supportersPublicHeading">
       <div class="supporters-public-intro"><div><span class="eyebrow">COMMUNITY SUPPORT</span><h2 id="supportersPublicHeading">TradingFiew supporters</h2><p>Support is voluntary. Names are displayed only when donors explicitly opt in and their donations are confirmed.</p></div><button type="button" id="supportersPublicDonate">₿ Donate / Get credited</button></div>
@@ -379,9 +381,10 @@
         <article><h3>Support, resistance &amp; indicators</h3><p>Identify confirmed pivot-based support and resistance around price, with an adjustable chart view, EMA 20/50/200, RSI 14, ATR 14, volume, drawing tools and a higher-timeframe structure check.</p></article>
         <article><h3>Sources and market-hours transparency</h3><p>Cryptocurrency Spot candles use Binance's public feed. Gold, Nasdaq, indices, commodities, forex and equity references use indicative or aggregated data that may be stale or differ from official exchange or broker executable quotes.</p></article>
       </div>
+      <div class="seo-features"><article><h3>Position size and trade risk</h3><p>Use the <a href="./calculators.html">risk and position-size calculators</a> to convert a hypothetical account risk budget and stop distance into a maximum quantity. The calculator runs locally and does not depend on a market feed. Enter your instrument’s actual contract multiplier and currency conversion; results exclude fees and slippage unless entered.</p></article><article><h3>Reward, risk and price movement</h3><p>Compare entry, stop and target prices for a hypothetical long or short position; check the reward-to-risk ratio, break-even win rate and estimated profit or loss. No prices are predictions and no trade is placed.</p></article><article><h3>How to use the terminal</h3><p>Choose an instrument and interval, check its source and freshness, and inspect closed candles before interpreting a pivot or structure break. If a feed is unavailable, do not treat blank or old quotes as executable prices. See <a href="./about.html">indicator definitions and limitations</a>.</p></article></div>
       <p class="seo-disclaimer">TradingFiew is an educational research tool. It does not place trades, provide investment advice or guarantee investment returns. <a href="./about.html">Read how our indicators work</a> and <a href="./privacy.html">review our privacy policy</a>.</p>
     </section>
-    <footer class="footer"><span>© 2026 TradingFiew by RibhLab <span class="footer-sep">•</span> Independent chart research</span><span>Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts™</a> · Data: Binance Spot + indicative biquote feeds · Not financial advice</span><nav class="legal-links" aria-label="Legal, Android app and analysis links"><a href="./install.html">Android app · Google Play</a><a href="./about.html">How SMC works</a><a href="./privacy.html">Privacy</a></nav></footer>
+    <footer class="footer"><span>© 2026 TradingFiew by RibhLab <span class="footer-sep">•</span> Independent chart research</span><span>Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts™</a> · Data: Binance Spot + indicative biquote feeds · Not financial advice</span><nav class="legal-links" aria-label="Legal, Android app and analysis links"><a href="./calculators.html">Trading calculators</a><a href="./install.html">Android app · Google Play</a><a href="./about.html">How SMC works</a><a href="./terms.html">Terms, risk &amp; contact</a><a href="./privacy.html">Privacy</a></nav></footer>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <section id="smcBreakoutBanner" class="smc-breakout-banner hidden" role="alert" aria-label="Optional Smart Money breakout signal" aria-live="assertive">
@@ -553,10 +556,10 @@
       <div class="donate-modal-head"><span class="donate-modal-logo">₿</span><div><div class="eyebrow">SUPPORT THE PROJECT</div><h2 id="donateTitle">Donate with Crypto</h2></div></div>
       <p>Help keep TradingFiew charts and free Smart Money tools available to everyone. Cryptocurrency donations are voluntary.</p>
       <div class="donate-networks" id="donateNetworks" role="group" aria-label="Select cryptocurrency and network">
-        <button type="button" class="active" data-donate-network="BTC">₿ BTC</button>
-        <button type="button" data-donate-network="ETH">Ξ ETH</button>
-        <button type="button" data-donate-network="USDT_TRC20">₮ USDT · TRC20</button>
-        <button type="button" data-donate-network="USDT_ERC20">₮ USDT · ERC20</button>
+        <button type="button" hidden data-donate-network="BTC">₿ BTC</button>
+        <button type="button" hidden data-donate-network="ETH">Ξ ETH</button>
+        <button type="button" class="active" data-donate-network="USDT_TRC20">₮ USDT · TRC20</button>
+        <button type="button" hidden data-donate-network="USDT_ERC20">₮ USDT · ERC20</button>
       </div>
       <div class="donate-address-box"><div class="donate-field-head"><span id="donateChain">Bitcoin network</span><span id="donateAvailability" class="donate-unavailable">Not configured</span></div>
       <div id="donateAddress" class="donate-address" aria-live="polite">Donation wallet not configured yet</div>

@@ -74,10 +74,14 @@ function init(){
       ins.setAttribute("data-full-width-responsive","true");
       element.appendChild(ins);
       element.classList.add("is-serving");
+      element.removeAttribute("hidden");
+      element.removeAttribute("aria-hidden");
       try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}
       catch(error){
         console.warn("TradingFiew: AdSense desktop placement failed",error);
         element.classList.remove("is-serving");
+        element.setAttribute("hidden","");
+        element.setAttribute("aria-hidden","true");
       }
     }
   });
